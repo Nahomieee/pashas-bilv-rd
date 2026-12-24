@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasha Bilvård | Rekond, polering och lackskydd</title>
+  <meta name="description" content="Rekond, polering, lackskydd och keramiskt skydd för din bil.">
+  <link rel="icon" href="logo/logga-05-ikon.svg">
+
+  <!-- Typsnitt från Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+
+  <!-- Swiper: lånad kod för slideshow. Läs mer på https://swiperjs.com -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- defer: scripten körs i den här ordningen, när HTML:en är inläst -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.js" defer></script>
+  <script src="slideshow.js" defer></script>
+  <script src="menu.js" defer></script>
+</head>
+<body>
+
+  <!-- HEADER: samma på alla sidor -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      <img src="bilder/pasha_bilvard_brostlogo.png" alt="Pasha Bilvård, till startsidan">
+    </a>
+
+    <!-- Hamburgarknappen syns bara på mobil -->
+    <button class="menuButton" type="button" aria-label="Meny" aria-expanded="false" aria-controls="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" id="menu">
+      <ul>
+        <li><a href="index.html" aria-current="page">Startsida</a></li>
+        <li><a href="priser.html">Priser</a></li>
+        <li><a href="info.html">Info</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SLIDESHOW: bilderna byts, texten ligger still ovanpå -->
+    <section class="hero">
+      <div class="swiper heroSwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <img src="bilder/exBild1.jpg" alt="Svart Land Rover Defender med blank lack i verkstaden">
+          </div>
+          <div class="swiper-slide">
+            <img src="bilder/exBild2.png" alt="Svart Range Rover Sport i verkstaden">
+          </div>
+          <div class="swiper-slide">
+            <img src="bilder/exBild3.png" alt="Svart Audi A6 kombi utanför verkstaden">
+          </div>
+          <div class="swiper-slide">
+            <img src="bilder/exBild4.jpg" alt="Mörkblå BMW och svart Mercedes i ett garage">
+          </div>
+        </div>
+      </div>
+
+      <div class="slideText">
+        <h1>Repor bort, djup tillbaka</h1>
+        <p>Vi polerar bort tvättrepor och matthet, steg för steg.</p>
+        <a class="button" href="priser.html">Se priser</a>
+      </div>
+
+      <div class="heroControls">
+        <div class="heroDots"></div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <h2>Din bil, omhändertagen från fälg till tak</h2>
+      <div>
+        <p>Vi arbetar med rekond, polering, lackskydd och keramiskt skydd. På prissidan ser du vad som ingår i våra tvättar, och vi går igenom lacken tillsammans när du lämnar bilen.</p>
+        <a class="button" href="priser.html">Se alla priser</a>
+      </div>
+    </section>
+
+    <!-- BILDGALLERI: också Swiper, men utan automatik -->
+    <section class="gallery">
+      <h2>Exempel på arbeten</h2>
+      <div class="swiper gallerySwiper">
+        <div class="swiper-wrapper">
+          <figure class="swiper-slide">
+            <img src="bilder/exBild1.jpg" alt="Svart Land Rover Defender med blank lack" loading="lazy">
+            <figcaption>Land Rover Defender</figcaption>
+          </figure>
+          <figure class="swiper-slide">
+            <img src="bilder/exBild2.png" alt="Svart Range Rover Sport sedd snett bakifrån" loading="lazy">
+            <figcaption>Range Rover Sport</figcaption>
+          </figure>
+          <figure class="swiper-slide">
+            <img src="bilder/exBild3.png" alt="Svart Audi A6 kombi utanför verkstaden" loading="lazy">
+            <figcaption>Audi A6</figcaption>
+          </figure>
+          <figure class="swiper-slide">
+            <img src="bilder/exBild4.jpg" alt="Mörkblå BMW och svart Mercedes bredvid varandra" loading="lazy">
+            <figcaption>BMW och Mercedes</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="galleryButtons">
+        <button class="galleryPrev" type="button">Föregående</button>
+        <button class="galleryNext" type="button">Nästa</button>
+      </div>
+    </section>
+
+    <section class="contact" id="boka">
+      <h2>Boka en tid</h2>
+      <p>Ring eller mejla och berätta vilken bil du har och vad du vill få gjort.</p>
+      <div class="contactLinks">
+        <a class="button" href="tel:+46700000000">Ring 070-000 00 00</a>
+        <a class="button buttonLine" href="mailto:info@example.se">Mejla oss</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: samma på alla sidor -->
+  <footer class="footer">
+    <img src="bilder/pasha_bilvard_brostlogo.png" alt="Pasha Bilvård, premium detailing och paint protection">
+    <p>
+      <a href="tel:+46700000000">072 860 4248</a><br>
+      <a href="mailto:info@example.se">info@pashabilvard.se</a>
+    </p>
+  </footer>
+
+</body>
+</html>

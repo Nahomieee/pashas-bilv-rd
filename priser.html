@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priser | Pasha Bilvård</title>
+  <meta name="description" content="Priser för Bronstvätt och Silvertvätt.">
+  <link rel="icon" href="logo/logga-05-ikon.svg">
+
+  <!-- Typsnitt från Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="tjanster.js" defer></script>
+<script src="priser.js" defer></script>
+<script src="menu.js" defer></script>
+</head>
+<body>
+
+  <!-- HEADER: samma på alla sidor -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      <img src="bilder/pasha_bilvard_brostlogo.png" alt="Pasha Bilvård, till startsidan">
+    </a>
+
+    <!-- Hamburgarknappen syns bara på mobil -->
+    <button class="menuButton" type="button" aria-label="Meny" aria-expanded="false" aria-controls="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" id="menu">
+      <ul>
+        <li><a href="index.html">Startsida</a></li>
+        <li><a href="priser.html" aria-current="page">Priser</a></li>
+        <li><a href="info.html">Info</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <section class="pageTop">
+      <h1>Priser</h1>
+    </section>
+
+    <!-- Tom med flit: priser.js fyller listan från tjanster.js -->
+    <section id="priceList" class="priceList" aria-label="Prislista"></section>
+
+  </main>
+
+  <!-- FOOTER: samma på alla sidor -->
+  <footer class="footer">
+    <img src="bilder/pasha_bilvard_brostlogo.png" alt="Pasha Bilvård, premium detailing och paint protection">
+    <p>
+        <a href="tel:+46700000000">072 860 4248</a><br>
+        <a href="mailto:info@example.se">info@pashabilvard.se</a>
+    </p>
+  </footer>
+
+ 
+</body>
+</html>

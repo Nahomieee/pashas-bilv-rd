@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info | Pasha Bilvård</title>
+  <meta name="description" content="Så bokar du, öppettider, adress och vanliga frågor.">
+  <link rel="icon" href="loggor/logga-05-ikon.svg">
+
+  <!-- Typsnitt från Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+
+  <!-- HEADER: samma på alla sidor -->
+  <header class="header">
+    <a class="logo" href="index.html">
+      <img src="bilder/pasha_bilvard_brostlogo.png" alt="Pasha Bilvård, till startsidan">
+    </a>
+
+    <!-- Hamburgarknappen syns bara på mobil -->
+    <button class="menuButton" type="button" aria-label="Meny" aria-expanded="false" aria-controls="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" id="menu">
+      <ul>
+        <li><a href="index.html">Startsida</a></li>
+        <li><a href="priser.html">Priser</a></li>
+        <li><a href="info.html" aria-current="page">Info</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <section class="pageTop">
+      <h1>Info</h1>
+      <p>Så går det till, var vi finns och svar på vanliga frågor.</p>
+    </section>
+
+    <section class="infoBlock">
+      <h2>Så går det till</h2>
+      <ol class="steps">
+        <li>
+          <h3>Boka</h3>
+          <p>Ring eller mejla. Berätta bilmodell och vilken tjänst du är intresserad av.</p>
+        </li>
+        <li>
+          <h3>Lämna bilen</h3>
+          <p>Vi går runt bilen tillsammans och bestämmer vad som ska göras och vad det kostar.</p>
+        </li>
+        <li>
+          <h3>Hämta bilen</h3>
+          <p>Du får se resultatet i bra ljus och råd om hur du tvättar bilen hemma.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="infoBlock">
+      <h2>Hitta hit</h2>
+      <!-- BYT: adress och öppettider är exempel -->
+      <div class="findUs">
+        <address>
+          Pasha Bilvård<br>
+          Exempelgatan 1<br>
+          123 45 Orten
+        </address>
+        <table>
+          <tr><th scope="row">Måndag till fredag</th><td>08.00–17.00</td></tr>
+          <tr><th scope="row">Lördag</th><td>10.00–14.00</td></tr>
+          <tr><th scope="row">Söndag</th><td>Stängt</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="infoBlock">
+      <h2>Vanliga frågor</h2>
+      <!-- details/summary öppnas och stängs utan JavaScript -->
+      <div class="faq">
+        <details>
+          <summary>Vad är skillnaden mellan lackskydd och keramiskt skydd?</summary>
+          <p>Lackskyddsfilm är en tjock, genomskinlig film som tar emot stenskott. Keramiskt skydd är ett tunt, hårt lager som gör att smuts och vatten släpper lättare, men det stoppar inte stenskott.</p>
+        </details>
+        <details>
+          <summary>Försvinner alla repor med polering?</summary>
+          <p>Fina tvättrepor går oftast bort. Känner du repan med nageln är den troligen för djup för att poleras bort helt.</p>
+        </details>
+        <details>
+          <summary>Behöver jag tömma bilen innan?</summary>
+          <p>Ja, ta gärna ur lösa saker och bilbarnstolar om vi ska göra bilen invändigt.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: samma på alla sidor -->
+  <footer class="footer">
+    <img src="bilder/pasha_bilvard_brostlogo.png" alt="Pasha Bilvård, premium detailing och paint protection">
+    <p>
+        <a href="tel:+46700000000">072 860 4248</a><br>
+        <a href="mailto:info@example.se">info@pashabilvard.se</a>
+    </p>
+  </footer>
+
+</body>
+</html>

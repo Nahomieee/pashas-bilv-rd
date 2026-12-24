@@ -1,0 +1,600 @@
+/* FÄRGER: ändra här så ändras hela sidan */
+:root {
+    --bg: black;       /* mörkgrön bakgrund #0b1d19;*/
+    --panel: black;    /* lite ljusare yta #12302a;*/
+    --line: #2b5449;     /* tunna linjer */
+    --text: #f3f7f4;
+    --muted: #afc3bb;    /* dämpad text */
+    --accent: #32CD32;
+
+    /* strålkastargul */
+    --space: clamp(1.25rem, 5vw, 5rem);  /* luft på sidorna */
+}
+
+/* GRUND */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: 6rem;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Archivo", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-stretch: 125%;   /* breda bokstäver, som i loggan */
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2.1rem, 5vw, 4.25rem);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+p {
+    margin: 0;
+    max-width: 60ch;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.button:hover {
+    border-color: var(--text);
+    background-color: var(--text);
+}
+
+.buttonLine {
+    background-color: transparent;
+    color: var(--text);
+}
+
+.buttonLine:hover {
+    color: var(--bg);
+}
+
+/* HEADER OCH MENY */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 5rem;
+    padding: 0 var(--space);
+    background-color: var(--bg);
+}
+
+.logo img {
+    width: 230px;
+}
+
+.nav ul {
+    display: flex;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav a {
+    display: block;
+    padding: 0.5rem 0;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    border-color: var(--line);
+}
+
+.nav a[aria-current="page"] {
+    border-color: var(--accent);
+}
+
+.menuButton {
+    display: none;   /* visas först på mobil, se längst ner */
+}
+
+/* SLIDESHOW */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.heroSwiper {
+    height: min(82vh, 54rem);
+    min-height: 36rem;
+}
+
+.heroSwiper .swiper-slide {
+    overflow: hidden;
+}
+
+.heroSwiper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Mörk toning över bilden så att texten går att läsa */
+.heroSwiper .swiper-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(11 29 25 / 0.92), rgb(11 29 25 / 0.65) 45%, rgb(11 29 25 / 0) 80%);
+}
+
+.slideText {
+    position: absolute;
+    z-index: 1;
+    top: 12%;
+    left: var(--space);
+    width: min(38rem, 100% - 2 * var(--space));
+}
+
+/* Första sliden har h1, resten h2. Här får de samma storlek */
+.slideText h1,
+.slideText h2 {
+    font-size: clamp(2.1rem, 5vw, 4.25rem);
+}
+
+.slideText p {
+    margin: 1.25rem 0 1.75rem;
+    max-width: 34ch;
+    font-size: 1.2rem;
+}
+
+/* Bilen från loggan, kant i kant med sidan under */
+.heroCar {
+    position: absolute;
+    z-index: 2;
+    bottom: -1px;
+    left: 0;
+    display: block;
+    width: 100%;
+    pointer-events: none;
+}
+
+.carBody {
+    fill: var(--bg);
+}
+
+.carHood {
+    fill: var(--accent);
+}
+
+.carRoof {
+    fill: var(--text);
+}
+
+/* Prickarna längst ner i mitten */
+.heroControls {
+    position: absolute;
+    z-index: 3;
+    bottom: 1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.pauseButton,
+.galleryButtons button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.pauseButton:hover,
+.galleryButtons button:hover {
+    border-color: var(--accent);
+}
+
+.galleryButtons button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* Swipers prickar */
+.heroControls .heroDots {
+    position: static;
+    display: flex;
+    width: auto;
+}
+
+.heroDots .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background-color: var(--text);
+    opacity: 0.6;
+}
+
+.heroDots .swiper-pagination-bullet-active {
+    background-color: var(--accent);
+    opacity: 1;
+}
+
+/* STARTSIDANS SEKTIONER */
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 4rem;
+    padding: 4rem var(--space) 6rem;
+}
+
+.intro .button {
+    margin-top: 1.75rem;
+}
+
+.gallery {
+    padding: 5rem 0 5rem var(--space);
+    background-color: var(--panel);
+}
+
+.gallerySwiper {
+    margin-top: 2rem;
+}
+
+.gallery figure {
+    margin: 0;
+}
+
+.gallery figure img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.gallery figcaption {
+    padding-top: 0.75rem;
+}
+
+.galleryButtons {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.contact {
+    padding: 6rem var(--space);
+}
+
+.contact p {
+    margin-top: 1rem;
+}
+
+.contactLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+/* PRISER OCH INFO: gemensamt */
+.page {
+    padding: 3.5rem var(--space) 6rem;
+}
+
+.pageTop {
+    margin-bottom: 3rem;
+}
+
+.pageTop p {
+    margin-top: 1rem;
+    color: var(--muted);
+}
+
+/* PRISLISTAN */
+.pageTop label {
+    display: block;
+    margin: 2rem 0 0.4rem;
+    font-weight: 600;
+}
+
+.pageTop select {
+    width: min(22rem, 100%);
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    background-color: var(--panel);
+    color: var(--text);
+    font: inherit;
+}
+
+.priceItem {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem 4rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.priceSide .price {
+    margin: 0.5rem 0 1.5rem;
+    color: var(--accent);
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-stretch: 125%;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Listan delas upp i två spalter */
+.priceIncludes {
+    columns: 2;
+    column-gap: 3rem;
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.priceIncludes li {
+    padding: 0.3rem 0;
+    break-inside: avoid;   /* en rad delas inte mellan spalterna */
+}
+
+.priceIncludes li::marker {
+    color: var(--accent);
+}
+
+.priceSide {
+    text-align: right;
+}
+
+.priceSide p {
+    color: var(--muted);
+}
+
+.priceSide .price {
+    color: var(--text);
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-stretch: 125%;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.priceSide .button {
+    margin-top: 1.25rem;
+}
+
+/* INFO */
+.infoBlock {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1.5rem 4rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.steps {
+    display: grid;
+    gap: 1.75rem;
+    margin: 0;
+    padding-left: 1.75rem;
+}
+
+.steps li::marker {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.steps p {
+    margin-top: 0.4rem;
+    color: var(--muted);
+}
+
+.findUs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 5rem;
+}
+
+.findUs address {
+    font-style: normal;
+}
+
+.findUs th {
+    padding: 0 2rem 0 0;
+    font-weight: 400;
+    text-align: left;
+}
+
+.findUs td {
+    padding: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.faq details {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.faq details:first-child {
+    padding-top: 0;
+}
+
+.faq summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faq p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+}
+
+/* LOGGOR: jämförelsesidan (loggor.html i zip-filen) */
+.logoSheet {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 3rem 2.5rem;
+}
+
+.logoSheet figure {
+    margin: 0;
+}
+
+.logoSheet img {
+    width: 100%;
+    height: 13rem;
+    object-fit: contain;
+}
+
+.logoSheet figcaption {
+    margin-top: 1rem;
+}
+
+.logoSheet code {
+    color: var(--muted);
+}
+
+/* FOOTER */
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3rem var(--space);
+    border-top: 1px solid var(--line);
+}
+
+.footer img {
+    width: 240px;
+}
+
+/* SURFPLATTA */
+@media (max-width: 1000px) {
+    .priceIncludes {
+        columns: 1;
+    }
+}
+
+/* MOBIL */
+@media (max-width: 700px) {
+    .logo img {
+        width: 185px;
+    }
+
+    .menuButton {
+        display: grid;
+        gap: 6px;
+        padding: 12px 8px;
+        border: 0;
+        background-color: transparent;
+        cursor: pointer;
+    }
+
+    .menuButton span {
+        width: 28px;
+        height: 3px;
+        background-color: var(--text);
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    /* Strecken blir ett kryss när menyn är öppen */
+    .menuButton.open span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menuButton.open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menuButton.open span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Menyn är gömd tills JavaScript lägger till klassen open */
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 0.5rem var(--space) 1.5rem;
+        background-color: var(--bg);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav.open {
+        display: block;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .nav a {
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.35rem;
+    }
+
+    .heroSwiper .swiper-slide::after {
+        background: linear-gradient(rgb(11 29 25 / 0.9), rgb(11 29 25 / 0.7) 55%, rgb(11 29 25 / 0.1));
+    }
+
+    .slideText {
+        top: 6rem;
+    }
+
+    .intro,
+    .priceItem,
+    .infoBlock {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
